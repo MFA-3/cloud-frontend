@@ -1,0 +1,103 @@
+<div class="storage-container">
+  <form [formGroup]="storageForm" (ngSubmit)="onSubmit()">
+    <h2>Storage Configuration</h2>
+
+    <div>
+      <label>Name:</label>
+      <input formControlName="name" placeholder="Storage Name" />
+    </div>
+
+    <div>
+      <label>Country:</label>
+      <input formControlName="country" placeholder="US" />
+    </div>
+
+    <div>
+      <label>Location:</label>
+      <input formControlName="countryLocation" placeholder="Chicago" />
+    </div>
+
+    <div>
+      <label>Time Zone:</label>
+      <input formControlName="countryTimeZone" placeholder="CST" />
+    </div>
+
+    <div>
+      <label>Provider:</label>
+      <label><input type="radio" formControlName="provider" value="aws" (change)="onProviderChange('aws')" /> AWS</label>
+      <label><input type="radio" formControlName="provider" value="azure" (change)="onProviderChange('azure')" /> Azure</label>
+      <label><input type="radio" formControlName="provider" value="gcp" (change)="onProviderChange('gcp')" /> GCP</label>
+    </div>
+
+    @if (storageForm.get('provider')?.value === 'aws') {
+      <h4>AWS Credentials</h4>
+      <div [formGroup]="credentialsGroup">
+        <label>Access Key ID:</label>
+        <input formControlName="accessKeyId" placeholder="AWS Access Key ID" />
+        <label>Secret Access Key:</label>
+        <input formControlName="secretAccessKey" placeholder="AWS Secret Access Key" type="password" />
+        <label>Region:</label>
+        <input formControlName="region" placeholder="us-east-1" />
+      </div>
+    }
+
+    @if (storageForm.get('provider')?.value === 'azure') {
+      <h4>Azure Credentials</h4>
+      <div [formGroup]="credentialsGroup">
+        <label>Connection String:</label>
+        <input formControlName="connectionString" placeholder="Azure Storage Connection String" />
+      </div>
+    }
+
+    @if (storageForm.get('provider')?.value === 'gcp') {
+      <h4>GCP Credentials</h4>
+      <div [formGroup]="credentialsGroup">
+        <label>Project ID:</label>
+        <input formControlName="projectId" placeholder="GCP Project ID" />
+        <label>Credentials (JSON):</label>
+        <textarea formControlName="credentials" placeholder="Paste GCP credentials JSON here"></textarea>
+      </div>
+    }
+
+    <div class="checkbox-group">
+      <label><input type="checkbox" formControlName="multiZone" /> Multi Zone</label>
+      <label><input type="checkbox" formControlName="backup" /> Backup</label>
+    </div>
+
+    @if (storageForm.get('backup')?.value) {
+      <label>Backup Cron:</label>
+      <input formControlName="backupCron" placeholder="0 0 0 * * ?" />
+    }
+
+    <hr />
+    <h3>Folder Structure</h3>
+    <button type="button" (click)="addRootFolder()">➕ Add Root Folder</button>
+
+    <div formArrayName="folderStructure">
+      @for (folder of folderStructure.controls; track $index) {
+        <div [formGroupName]="$index" class="folder-block">
+          <input formControlName="name" placeholder="Folder name" />
+          <button type="button" (click)="removeFolder($index)">❌</button>
+          <button type="button" (click)="addChildFolder(folder)">➕ Add Subfolder</button>
+
+          <div formArrayName="children" class="child-block">
+            @for (child of getChildren(folder).controls; track $index) {
+              <div [formGroupName]="$index">
+                <input formControlName="name" placeholder="Subfolder name" />
+                <button type="button" (click)="removeChildFolder(folder, $index)">❌</button>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <hr />
+    <button class="submit-btn" type="submit">Generate JSON</button>
+  </form>
+
+  <div class="preview">
+    <h3>JSON Preview</h3>
+    <pre>{{ jsonPreview }}</pre>
+  </div>
+</div>

@@ -1,0 +1,150 @@
+/* Empty CSS file to resolve missing stylesheet error */
+/* ---------- GLOBAL STYLING ---------- */
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #e0f7e9, #cfe0dc);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem;
+}
+
+/* ---------- CONTAINER ---------- */
+.storage-container {
+  display: flex;
+  gap: 2rem;
+  width: 100%;
+  max-width: 1400px;
+  perspective: 1000px; /* enable 3D effect */
+}
+
+/* ---------- FORM GLASS EFFECT ---------- */
+form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.15); /* translucent glass */
+  backdrop-filter: blur(15px) saturate(180%) contrast(120%);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.1),
+    0 0 50px rgba(0, 255, 150, 0.2), /* green glow */
+    inset 0 0 2px rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+form:hover {
+  transform: rotateY(3deg) rotateX(3deg);
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.15),
+    0 0 80px rgba(0, 255, 150, 0.4),
+    inset 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- INPUT FIELDS ---------- */
+input, textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  outline: none;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+input::placeholder, textarea::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+input:focus, textarea:focus {
+  border: 1px solid #00ff96;
+  box-shadow: 0 0 8px #00ff96;
+}
+
+/* ---------- LABELS ---------- */
+label {
+  color: #dcdcdc;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+/* ---------- RADIO & CHECKBOX ---------- */
+input[type="radio"], input[type="checkbox"] {
+  accent-color: #00ff96;
+}
+
+/* ---------- BUTTONS ---------- */
+button {
+  background: linear-gradient(135deg, #00ff96, #00b386);
+  border: none;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 5px 15px rgba(0, 255, 150, 0.3);
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 255, 150, 0.5);
+}
+
+/* ---------- FOLDER STRUCTURE ---------- */
+.folder-block, .child-block {
+  margin-left: 1rem;
+  padding: 0.5rem 1rem;
+  border-left: 3px solid rgba(0, 255, 150, 0.6);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.folder-block:hover, .child-block:hover {
+  transform: translateX(5px) rotateY(2deg);
+  box-shadow: 0 5px 15px rgba(0, 255, 150, 0.3);
+}
+
+/* ---------- JSON PREVIEW ---------- */
+.preview {
+  flex: 1;
+  background: rgba(30, 30, 30, 0.85);
+  color: #dcdcdc;
+  padding: 2rem;
+  border-radius: 20px;
+  overflow: auto;
+  white-space: pre-wrap;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.2),
+    0 0 20px rgba(0, 255, 150, 0.4);
+  transition: transform 0.3s ease;
+}
+
+.preview:hover {
+  transform: rotateY(-2deg) rotateX(2deg);
+}
+
+/* ---------- HEADINGS ---------- */
+h2, h3, h4 {
+  color: #dcdcdc;
+  text-shadow: 0 0 8px rgba(0, 255, 150, 0.5);
+}
+
+/* ---------- HORIZONTAL RULE ---------- */
+hr {
+  border: none;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 1rem 0;
+}

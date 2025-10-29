@@ -1,0 +1,63 @@
+<div class="monitoring-container">
+  <h2>Monitoring Configuration</h2>
+
+  <form [formGroup]="monitoringForm" (ngSubmit)="fetchMetrics()">
+    <label>Provider:</label>
+    <select formControlName="provider" (change)="onProviderChange(monitoringForm.get('provider')?.value)">
+      <option value="">Select Provider</option>
+      <option value="aws">AWS</option>
+      <option value="azure">Azure</option>
+      <option value="gcp">GCP</option>
+    </select>
+
+    <label>Region:</label>
+    <input type="text" formControlName="region" placeholder="e.g., us-east-1" />
+
+    <label>Monitoring Type:</label>
+    <select formControlName="monitoringType">
+      <option value="cloudwatch">CloudWatch</option>
+      <option value="prometheus">Prometheus</option>
+      <option value="grafana">Grafana</option>
+    </select>
+
+    <label>Instance ID (optional):</label>
+    <input type="text" formControlName="instanceId" placeholder="Enter instance ID to monitor specific instance" />
+
+    <div formGroupName="credentials" class="credentials-section">
+      <h3>Credentials</h3>
+      <div *ngFor="let key of credentialControls | keyvalue">
+        <label>{{ key.key }}:</label>
+        <input type="text" [formControlName]="key.key" />
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="loading">{{ loading ? 'Fetching...' : 'Fetch Metrics' }}</button>
+  </form>
+
+  <div class="metrics-section" *ngIf="metrics.length > 0">
+    <h3>Metrics</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Instance ID</th>
+          <th>Metric</th>
+          <th>Value</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let metric of metrics">
+          <td>{{ metric.instanceId }}</td>
+          <td>{{ metric.metricName }}</td>
+          <td>{{ metric.value }}</td>
+          <td>{{ metric.timestamp }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="json-preview">
+    <h3>Payload Preview</h3>
+    <pre>{{ jsonPreview }}</pre>
+  </div>
+</div>

@@ -1,0 +1,81 @@
+<div class="ecr-container">
+  <form [formGroup]="ecrForm" (ngSubmit)="onSubmit()">
+    <h2>Container Registry Configuration</h2>
+
+    <div>
+      <label>Name:</label>
+      <input formControlName="name" placeholder="Registry name" />
+    </div>
+
+    <div>
+      <label>Region:</label>
+      <input formControlName="region" placeholder="e.g., us-east-1" />
+    </div>
+
+    <div>
+      <label>Provider:</label>
+      <label>
+        <input type="radio" formControlName="provider" value="aws" (change)="onProviderChange('aws')" /> AWS (ECR)
+      </label>
+      <label>
+        <input type="radio" formControlName="provider" value="azure" (change)="onProviderChange('azure')" /> Azure (ACR)
+      </label>
+      <label>
+        <input type="radio" formControlName="provider" value="gcp" (change)="onProviderChange('gcp')" /> GCP (Artifact Registry)
+      </label>
+    </div>
+
+    <div *ngIf="ecrForm.get('provider')?.value === 'aws'" [formGroup]="credentialsGroup">
+      <h4>AWS Credentials</h4>
+      <label>Access Key ID:</label>
+      <input formControlName="accessKeyId" />
+      <label>Secret Access Key:</label>
+      <input formControlName="secretAccessKey" type="password" />
+      <label>Region:</label>
+      <input formControlName="region" />
+    </div>
+
+    <div *ngIf="ecrForm.get('provider')?.value === 'azure'" [formGroup]="credentialsGroup">
+      <h4>Azure Credentials</h4>
+      <label>Client ID:</label>
+      <input formControlName="clientId" />
+      <label>Client Secret:</label>
+      <input formControlName="clientSecret" type="password" />
+      <label>Tenant ID:</label>
+      <input formControlName="tenantId" />
+      <label>Subscription ID:</label>
+      <input formControlName="subscriptionId" />
+      <label>Registry Name:</label>
+      <input formControlName="registryName" />
+    </div>
+
+    <div *ngIf="ecrForm.get('provider')?.value === 'gcp'" [formGroup]="credentialsGroup">
+      <h4>GCP Credentials</h4>
+      <label>Project ID:</label>
+      <input formControlName="projectId" />
+      <label>Credentials (JSON):</label>
+      <textarea formControlName="credentials"></textarea>
+    </div>
+
+    <div>
+      <label>Repository Name:</label>
+      <input formControlName="repositoryName" placeholder="my-app-repo" />
+    </div>
+
+    <div>
+      <label>Visibility:</label>
+      <select formControlName="visibility">
+        <option value="private">Private</option>
+        <option value="public">Public</option>
+      </select>
+    </div>
+
+    <hr />
+    <button class="submit-btn" type="submit">Create Registry</button>
+  </form>
+
+  <div class="preview">
+    <h3>JSON Preview</h3>
+    <pre>{{ jsonPreview }}</pre>
+  </div>
+</div>

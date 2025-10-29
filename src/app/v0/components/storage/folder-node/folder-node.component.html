@@ -1,0 +1,17 @@
+<div class="folder-node">
+  <div class="folder-header">
+    <strong>{{ node.name }}</strong>
+    <button (click)="remove.emit()">🗑️</button>
+  </div>
+
+  <div class="child-input">
+    <input [(ngModel)]="newChildName" placeholder="Add subfolder" />
+    <button (click)="addChild()">Add</button>
+  </div>
+
+  <ul>
+    <li *ngFor="let child of node.children; let i = index">
+      <app-folder-node [node]="child" (remove)="removeChild(i)"></app-folder-node>
+    </li>
+  </ul>
+</div>

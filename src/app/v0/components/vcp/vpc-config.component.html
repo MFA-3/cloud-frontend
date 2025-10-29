@@ -1,0 +1,102 @@
+<div class="vpc-container">
+  <form [formGroup]="vpcForm" (ngSubmit)="onSubmit()">
+    <h2>VPC Configuration</h2>
+
+    <div>
+      <label>Name:</label>
+      <input formControlName="name" placeholder="vpc Name" />
+    </div>
+
+    <div>
+      <label>Region:</label>
+      <input formControlName="region" placeholder="us-east-1" />
+    </div>
+
+    <div>
+      <label>Description:</label>
+      <textarea formControlName="description" placeholder="Short description"></textarea>
+    </div>
+
+    <div>
+      <label>Provider:</label>
+      <label>
+        <input type="radio" formControlName="provider" value="aws" (change)="onProviderChange('aws')" /> AWS
+      </label>
+      <label>
+        <input type="radio" formControlName="provider" value="azure" (change)="onProviderChange('azure')" /> Azure
+      </label>
+      <label>
+        <input type="radio" formControlName="provider" value="gcp" (change)="onProviderChange('gcp')" /> GCP
+      </label>
+    </div>
+
+    @if (vpcForm.get('provider')?.value === 'aws') {
+      <h4>AWS Credentials</h4>
+      <div [formGroup]="credentialsGroup">
+        <label>Access Key ID:</label>
+        <input formControlName="accessKeyId" />
+        <label>Secret Access Key:</label>
+        <input formControlName="secretAccessKey" type="password" />
+        <label>Region:</label>
+        <input formControlName="region" />
+      </div>
+    }
+
+    @if (vpcForm.get('provider')?.value === 'azure') {
+      <h4>Azure Credentials</h4>
+      <div [formGroup]="credentialsGroup">
+        <label>Client ID:</label>
+        <input formControlName="clientId" />
+        <label>Client Secret:</label>
+        <input formControlName="clientSecret" type="password" />
+        <label>Tenant ID:</label>
+        <input formControlName="tenantId" />
+        <label>Subscription ID:</label>
+        <input formControlName="subscriptionId" />
+      </div>
+    }
+
+    @if (vpcForm.get('provider')?.value === 'gcp') {
+      <h4>GCP Credentials</h4>
+      <div [formGroup]="credentialsGroup">
+        <label>Project ID:</label>
+        <input formControlName="projectId" />
+        <label>Credentials (JSON):</label>
+        <textarea formControlName="credentials"></textarea>
+      </div>
+    }
+
+    <!-- NETWORK CONFIG -->
+    <h3>Network Configuration</h3>
+    <button type="button" (click)="addNetwork()">➕ Add Network</button>
+
+    <div formArrayName="networkConfig">
+      @for (net of networkConfig.controls; track $index) {
+        <div [formGroupName]="$index" class="network-block">
+          <input formControlName="name" placeholder="Network name" />
+          <input formControlName="cidr" placeholder="CIDR (e.g., 10.0.0.0/16)" />
+          <button type="button" (click)="removeNetwork($index)">❌</button>
+          <button type="button" (click)="addSubnet(getNetworkGroup($index))">➕ Add Subnet</button>
+
+          <div formArrayName="subnets">
+            @for (subnet of getSubnets(getNetworkGroup($index)).controls; track $index) {
+              <div [formGroupName]="$index" class="subnet-block">
+                <input formControlName="name" placeholder="Subnet name" />
+                <input formControlName="cidr" placeholder="Subnet CIDR" />
+                <button type="button" (click)="removeSubnet(getNetworkGroup($index), $index)">❌</button>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <hr />
+    <button class="submit-btn" type="submit">Generate JSON</button>
+  </form>
+
+  <div class="preview">
+    <h3>JSON Preview</h3>
+    <pre>{{ jsonPreview }}</pre>
+  </div>
+</div>

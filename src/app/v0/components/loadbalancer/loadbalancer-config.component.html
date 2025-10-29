@@ -1,0 +1,113 @@
+<div class="lb-container">
+  <form [formGroup]="lbForm" (ngSubmit)="onSubmit()">
+    <h2>Load Balancer Creation</h2>
+
+    <!-- Provider selection -->
+    <div>
+      <label>Provider:</label>
+      <label><input type="radio" formControlName="provider" value="aws" (change)="onProviderChange('aws')" /> AWS</label>
+      <label><input type="radio" formControlName="provider" value="azure" (change)="onProviderChange('azure')" /> Azure</label>
+      <label><input type="radio" formControlName="provider" value="gcp" (change)="onProviderChange('gcp')" /> GCP</label>
+    </div>
+
+    <!-- Credentials -->
+    <div [formGroup]="credentialsGroup">
+      <div *ngIf="lbForm.value.provider === 'aws'">
+        <h4>AWS Credentials</h4>
+        <input formControlName="accessKeyId" placeholder="Access Key ID" />
+        <input formControlName="secretAccessKey" type="password" placeholder="Secret Access Key" />
+      </div>
+
+      <div *ngIf="lbForm.value.provider === 'azure'">
+        <h4>Azure Credentials</h4>
+        <input formControlName="clientId" placeholder="Client ID" />
+        <input formControlName="clientSecret" type="password" placeholder="Client Secret" />
+        <input formControlName="tenantId" placeholder="Tenant ID" />
+        <input formControlName="subscriptionId" placeholder="Subscription ID" />
+      </div>
+
+      <div *ngIf="lbForm.value.provider === 'gcp'">
+        <h4>GCP Credentials</h4>
+        <input formControlName="projectId" placeholder="Project ID" />
+        <textarea formControlName="credentials" placeholder="Service Account JSON"></textarea>
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- Load Balancer Details -->
+    <div>
+      <label>Region:</label>
+      <input formControlName="region" placeholder="us-east-1" />
+    </div>
+
+    <div>
+      <label>Load Balancer Name:</label>
+      <input formControlName="loadBalancerName" placeholder="my-lb" />
+    </div>
+
+    <div>
+      <label>Type:</label>
+      <select formControlName="type">
+        <option value="application">Application (HTTP/HTTPS)</option>
+        <option value="network">Network (TCP/UDP)</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Listener Port:</label>
+      <input type="number" formControlName="port" min="1" max="65535" />
+    </div>
+
+    <div>
+      <label>Target Type:</label>
+      <select formControlName="targetType" (change)="onTargetTypeChange()">
+        <option value="instance">Instance</option>
+        <option value="ip">IP</option>
+      </select>
+    </div>
+
+    <div *ngIf="showInstanceDropdown || showIpField">
+      <button type="button" (click)="fetchInstances()">Fetch Instances</button>
+    </div>
+
+    <div *ngIf="showInstanceDropdown">
+      <label>Select Instances:</label>
+      <select formControlName="targets" multiple>
+        <option *ngFor="let inst of instances" [value]="inst.instanceId">{{ inst.serverName }} ({{ inst.ipAddress }})</option>
+      </select>
+    </div>
+
+    <div *ngIf="showIpField">
+      <label>Enter Target IPs:</label>
+      <input formControlName="targets" placeholder="Comma-separated IPs" />
+    </div>
+
+    <div>
+      <label>VPC ID:</label>
+      <input formControlName="vpcId" placeholder="Optional: vpc-xxxx" />
+    </div>
+
+    <div>
+      <label>Subnet IDs (comma separated):</label>
+      <input formControlName="subnetIds" placeholder="subnet-xxxx, subnet-yyyy" />
+    </div>
+
+    <hr />
+    <button type="submit">Create Load Balancer</button>
+  </form>
+
+  <!-- JSON Preview -->
+  <div class="json-preview">
+    <h3>JSON Payload</h3>
+    <pre>{{ jsonPreview }}</pre>
+  </div>
+
+  <!-- Created Load Balancers -->
+  <div *ngIf="createdLoadBalancers.length">
+    <h3>Created Load Balancers</h3>
+    <ul>
+      <li *ngFor="let lb of createdLoadBalancers">{{ lb.loadBalancerName }} ({{ lb.provider }}) — DNS: {{ lb.dnsName }}</li>
+    </ul>
+  </div>
+</div>

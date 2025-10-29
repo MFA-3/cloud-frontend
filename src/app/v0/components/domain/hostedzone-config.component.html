@@ -1,0 +1,92 @@
+<div class="hostedzone-container">
+  <form [formGroup]="hzForm" (ngSubmit)="onSubmit()">
+    <h2>Hosted Zone Configuration</h2>
+
+    <div>
+      <label>Name:</label>
+      <input formControlName="name" placeholder="Hosted Zone Name" />
+    </div>
+
+    <div>
+      <label>Domain:</label>
+      <input formControlName="domain" placeholder="example.com" />
+    </div>
+
+    <div>
+      <label>Provider:</label>
+      <label>
+        <input type="radio" formControlName="provider" value="aws" (change)="onProviderChange('aws')" /> AWS
+      </label>
+      <label>
+        <input type="radio" formControlName="provider" value="azure" (change)="onProviderChange('azure')" /> Azure
+      </label>
+      <label>
+        <input type="radio" formControlName="provider" value="gcp" (change)="onProviderChange('gcp')" /> GCP
+      </label>
+    </div>
+
+    <!-- Provider Credentials -->
+    <ng-container *ngIf="hzForm.get('provider')?.value === 'aws'">
+      <h4>AWS Credentials</h4>
+      <div [formGroup]="credentialsGroup">
+        <label>Access Key ID:</label>
+        <input formControlName="accessKeyId" />
+        <label>Secret Access Key:</label>
+        <input formControlName="secretAccessKey" type="password" />
+        <label>Region:</label>
+        <input formControlName="region" />
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="hzForm.get('provider')?.value === 'azure'">
+      <h4>Azure Credentials</h4>
+      <div [formGroup]="credentialsGroup">
+        <label>Client ID:</label>
+        <input formControlName="clientId" />
+        <label>Client Secret:</label>
+        <input formControlName="clientSecret" type="password" />
+        <label>Tenant ID:</label>
+        <input formControlName="tenantId" />
+        <label>Subscription ID:</label>
+        <input formControlName="subscriptionId" />
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="hzForm.get('provider')?.value === 'gcp'">
+      <h4>GCP Credentials</h4>
+      <div [formGroup]="credentialsGroup">
+        <label>Project ID:</label>
+        <input formControlName="projectId" />
+        <label>Credentials (JSON):</label>
+        <textarea formControlName="credentials"></textarea>
+      </div>
+    </ng-container>
+
+    <!-- RECORDS CONFIG -->
+    <h3>DNS Records</h3>
+    <button type="button" (click)="addRecord()">➕ Add Record</button>
+
+    <div formArrayName="records">
+      <div *ngFor="let record of records.controls; let i = index" [formGroupName]="i" class="record-block">
+        <input formControlName="name" placeholder="Record Name (e.g., www)" />
+        <select formControlName="type">
+          <option value="A">A</option>
+          <option value="CNAME">CNAME</option>
+          <option value="MX">MX</option>
+          <option value="TXT">TXT</option>
+          <option value="NS">NS</option>
+        </select>
+        <input formControlName="value" placeholder="Record Value" />
+        <button type="button" (click)="removeRecord(i)">❌</button>
+      </div>
+    </div>
+
+    <hr />
+    <button class="submit-btn" type="submit">Generate JSON</button>
+  </form>
+
+  <div class="preview">
+    <h3>JSON Preview</h3>
+    <pre>{{ jsonPreview }}</pre>
+  </div>
+</div>
