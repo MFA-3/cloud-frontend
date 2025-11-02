@@ -1,0 +1,17 @@
+<div class="provision-container">
+  <button (click)="provisionAll()" [disabled]="busy">
+    {{ busy ? 'Provisioning...' : 'Provision Infrastructure (AWS)' }}
+  </button>
+
+  <h3>Progress logs</h3>
+  <div class="logs" style="max-height:300px; overflow:auto; background:#f7f7f7; padding:10px;">
+    <div *ngFor="let l of logs">{{ l }}</div>
+  </div>
+
+  <h3 *ngIf="resultJson">Result JSON</h3>
+  <pre *ngIf="resultJson">{{ resultJson | json }}</pre>
+
+  <div *ngIf="error" style="color:red">
+    Error: {{ error }}
+  </div>
+</div>

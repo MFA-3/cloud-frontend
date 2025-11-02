@@ -7,6 +7,7 @@ import { LoadbalancerConfigComponent   } from './v0/components/loadbalancer/load
 import { MonitoringConfigComponent } from './v0/components/monitoring-server/monitoring-config.component'
 import { EcrConfigComponent } from './v0/components/artifact/artifact-config.component';
 import { hostedzoneConfigComponent } from './v0/components/domain/hostedzone-config.component';
+import { ProvisionComponent } from './provision/provision.component';
 
 
 
@@ -23,5 +24,6 @@ export const routes: Routes = [
   { path: 'monitoring-config', component: MonitoringConfigComponent},
   { path: 'ecr-config', component: EcrConfigComponent }, 
   { path: 'hostedzone-config', component: hostedzoneConfigComponent }, 
+  { path: 'provision', component: ProvisionComponent },
   
 ];
