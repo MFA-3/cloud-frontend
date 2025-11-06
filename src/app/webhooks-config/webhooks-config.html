@@ -1,0 +1,68 @@
+<div class="webhook-container">
+  <h2>🌩 Webhook Pipeline Control</h2>
+
+  <div class="status-box" [class.running]="status === 'Running'" [class.exited]="status === 'Exited'">
+    <p>Status: <strong>{{ status }}</strong></p>
+
+    <!-- 🔗 Show URL if available -->
+    <p *ngIf="url">
+      🔗 Public URL:
+      <a [href]="url" target="_blank">{{ url }}</a>
+      <button class="copy-btn" (click)="copyUrl()">📋 Copy</button>
+    </p>
+
+    <!-- 🧩 DEBUG LINE: shows raw URL value -->
+    <pre>{{ url | json }}</pre>
+    <!-- 🔹 You’ll see "https://mydevserver123.loca.lt/webhook" here if Angular has it -->
+
+    <button (click)="toggleTunnel()" [disabled]="loading">
+      {{ status === 'Running' ? '🛑 Stop Tunnel' : '🚀 Start Pipeline URL' }}
+    </button>
+
+    <div *ngIf="url && status === 'Running'" class="tip">
+      Paste this URL in your <strong>GitHub → Repository → Settings → Webhooks → Payload URL</strong>
+    </div>
+  </div>
+
+  <!-- .env upload section -->
+  <div class="upload-box">
+    <h3>📄 Upload .env File</h3>
+    <input type="file" (change)="onFileSelected($event)" />
+    <button (click)="uploadEnv()" [disabled]="uploadingEnv">
+      {{ uploadingEnv ? 'Uploading...' : 'Upload' }}
+    </button>
+  </div>
+
+  <!-- Logs section -->
+  <div class="logs-box">
+    <h3>🧾 Deployment Logs</h3>
+    <button (click)="loadLogs()">🔄 Refresh Logs</button>
+    <pre>{{ logs || 'No logs yet.' }}</pre>
+  </div>
+</div>
+
+
+<!-- 🔧 Environment Variables Panel -->
+<div class="env-vars-box">
+  <h3>⚙️ Pipeline Environment Variables</h3>
+
+  <div *ngIf="objectKeys(envVars).length; else noVars">
+    <div *ngFor="let key of objectKeys(envVars)" class="env-row">
+      <strong>{{ key }}</strong>: <span>{{ envVars[key] }}</span>
+    </div>
+  </div>
+
+  <ng-template #noVars>
+    <p>No environment variables found.</p>
+  </ng-template>
+
+  <hr />
+
+  <div class="add-env-form">
+    <input [(ngModel)]="newKey" placeholder="KEY" />
+    <input [(ngModel)]="newValue" placeholder="VALUE" />
+    <button (click)="addEnvVar()">➕ Add / Update</button>
+  </div>
+</div>
+
+

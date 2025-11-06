@@ -1,8 +1,8 @@
-// src/app/provision/provision.component.ts
 import { Component, OnDestroy } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router'; // ✅ added
 
 @Component({
   selector: 'app-provision',
@@ -18,7 +18,12 @@ export class ProvisionComponent implements OnDestroy {
   resultJson: any = null;
   error: string | null = null;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private router: Router) {} // ✅ router added
+
+  // ✅ Navigation helper
+  navigate(path: string) {
+    this.router.navigate([path]);
+  }
 
   startEventStream() {
     if (this.es) this.es.close();
@@ -40,7 +45,6 @@ export class ProvisionComponent implements OnDestroy {
       }
     };
     this.es.onerror = (err) => {
-      // leave stream open; optionally reconnect logic here
       console.error('SSE error', err);
     };
   }

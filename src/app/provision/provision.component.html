@@ -1,17 +1,50 @@
-<div class="provision-container">
-  <button (click)="provisionAll()" [disabled]="busy">
-    {{ busy ? 'Provisioning...' : 'Provision Infrastructure (AWS)' }}
-  </button>
+<div class="provision-page">
+  <!-- Animated gradient background -->
+  <div class="animated-bg"></div>
 
-  <h3>Progress logs</h3>
-  <div class="logs" style="max-height:300px; overflow:auto; background:#f7f7f7; padding:10px;">
-    <div *ngFor="let l of logs">{{ l }}</div>
+  <!-- Floating glow shapes -->
+  <div class="float-shape shape1"></div>
+  <div class="float-shape shape2"></div>
+  <div class="float-shape shape3"></div>
+
+  <!-- Navigation bar -->
+  <div class="nav-buttons glass-card">
+    <h2>🌩 Cloud Infrastructure Portal</h2>
+    <div class="nav-grid">
+      <button (click)="navigate('storage-config')">Storage</button>
+      <button (click)="navigate('vpc-config')">VPC</button>
+      <button (click)="navigate('server-config')">Server</button>
+      <button (click)="navigate('loadbalancer-config')">Load Balancer</button>
+      <button (click)="navigate('monitoring-config')">Monitoring</button>
+      <button (click)="navigate('ecr-config')">ECR</button>
+      <button (click)="navigate('hostedzone-config')">Hosted Zone</button>
+      <button (click)="navigate('folder-node')">Folder Node</button>
+    </div>
   </div>
 
-  <h3 *ngIf="resultJson">Result JSON</h3>
-  <pre *ngIf="resultJson">{{ resultJson | json }}</pre>
+  <!-- Provision section -->
+  <div class="provision-container glass-card">
+    <button class="glow-btn" (click)="provisionAll()" [disabled]="busy">
+      {{ busy ? '🚀 Provisioning...' : '⚙️ Provision Infrastructure (AWS)' }}
+    </button>
 
-  <div *ngIf="error" style="color:red">
-    Error: {{ error }}
+    <h3>📜 Progress Logs</h3>
+    <div class="logs">
+      <div *ngFor="let l of logs">{{ l }}</div>
+    </div>
+
+    <h3 *ngIf="resultJson">🧾 Result JSON</h3>
+    <pre *ngIf="resultJson">{{ resultJson | json }}</pre>
+
+    <div *ngIf="error" class="error-text">
+      ❌ Error: {{ error }}
+    </div>
+  </div>
+
+  <!-- ✅ Separate Webhooks block -->
+  <div class="webhook-section glass-card">
+    <h3>🔗 Webhooks Management</h3>
+    <p>Configure and manage your automation webhooks.</p>
+    <button class="glow-btn" (click)="navigate('webhooks-config')">Go to Webhooks</button>
   </div>
 </div>

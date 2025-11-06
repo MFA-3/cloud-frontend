@@ -2,10 +2,11 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { MonitoringConfig, MonitoringMetric } from './monitoring-config.dto';
+import { environment } from '../../../../../environment/environment';
 
 @Injectable({ providedIn: 'root' })
 export class MonitoringConfigService {
-  private apiUrl = 'http://localhost:3000/monitoring-server';
+  private apiUrl = `${environment.apiUrl}/monitoring-server`;
 
   constructor(private http: HttpClient) {}
 

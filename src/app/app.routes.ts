@@ -8,6 +8,7 @@ import { MonitoringConfigComponent } from './v0/components/monitoring-server/mon
 import { EcrConfigComponent } from './v0/components/artifact/artifact-config.component';
 import { hostedzoneConfigComponent } from './v0/components/domain/hostedzone-config.component';
 import { ProvisionComponent } from './provision/provision.component';
+import { WebhooksConfig } from './webhooks-config/webhooks-config';
 
 
 
@@ -23,7 +24,8 @@ export const routes: Routes = [
   { path: 'loadbalancer-config', component: LoadbalancerConfigComponent},
   { path: 'monitoring-config', component: MonitoringConfigComponent},
   { path: 'ecr-config', component: EcrConfigComponent }, 
-  { path: 'hostedzone-config', component: hostedzoneConfigComponent }, 
-  { path: 'provision', component: ProvisionComponent },
+  { path: 'hostedzone-config', component: hostedzoneConfigComponent },
+  { path: 'webhooks-config', component: WebhooksConfig }, 
+  { path: '', component: ProvisionComponent },
   
 ];

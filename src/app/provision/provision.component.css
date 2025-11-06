@@ -1,3 +1,178 @@
-.provision-container { padding: 16px; }
-button { padding: 8px 12px; border-radius: 6px; }
-.logs { margin-top: 8px; font-family: monospace; font-size: 13px; }
+/* Fullscreen soft sky-blue animated background */
+.provision-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  color: #e9f6ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 40px 20px;
+  backdrop-filter: blur(12px);
+}
+
+.animated-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #b9dfff, #d2e9ff, #a8d8ff);
+  background-size: 300% 300%;
+  animation: gradientShift 18s ease infinite;
+  z-index: -2;
+  filter: blur(35px);
+  opacity: 0.9;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating dreamy light shapes */
+.float-shape {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(200, 230, 255, 0.35), transparent);
+  filter: blur(60px);
+  animation: float 14s ease-in-out infinite alternate;
+  z-index: -1;
+}
+.shape1 { top: 10%; left: 15%; animation-delay: 0s; }
+.shape2 { top: 60%; right: 20%; animation-delay: 3s; }
+.shape3 { bottom: 10%; left: 35%; animation-delay: 5s; }
+
+@keyframes float {
+  0% { transform: translateY(0) translateX(0) scale(1); }
+  50% { transform: translateY(-20px) translateX(15px) scale(1.05); }
+  100% { transform: translateY(20px) translateX(-15px) scale(1); }
+}
+
+/* Glass cards with soft glow */
+.glass-card {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(173, 216, 230, 0.2);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 30px;
+  width: 90%;
+  max-width: 900px;
+  margin-top: 30px;
+  animation: fadeIn 1s ease-in-out;
+  color: #2c3e50;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Navigation grid */
+.nav-buttons {
+  text-align: center;
+}
+.nav-buttons h2 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  font-weight: 600;
+  color: #4b6ea8;
+  text-shadow: 0 0 8px rgba(255,255,255,0.4);
+}
+
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 18px;
+}
+
+.nav-grid button {
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 14px;
+  padding: 12px 20px;
+  color: #234b72;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(173, 216, 230, 0.25);
+}
+.nav-grid button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 20px rgba(160, 210, 255, 0.5);
+  background: rgba(240, 250, 255, 0.7);
+}
+
+/* Provision section */
+.provision-container h3 {
+  margin-top: 25px;
+  font-weight: 500;
+  color: #5b87b6;
+}
+
+.logs {
+  max-height: 300px;
+  overflow: auto;
+  background: rgba(240, 250, 255, 0.4);
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 10px;
+  color: #2f506e;
+  font-family: 'Consolas', monospace;
+  border: 1px solid rgba(180, 220, 255, 0.4);
+}
+
+pre {
+  background: rgba(240, 250, 255, 0.5);
+  padding: 10px;
+  border-radius: 10px;
+  overflow-x: auto;
+  color: #305f88;
+}
+
+/* Soft-glow pastel blue button */
+.glow-btn {
+  background: linear-gradient(90deg, #a8d8ff, #80c4ff);
+  border: none;
+  border-radius: 50px;
+  padding: 14px 34px;
+  color: #234b72;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(173, 216, 230, 0.5);
+}
+
+.glow-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 0 25px rgba(180, 220, 255, 0.7);
+  background: linear-gradient(90deg, #bfe4ff, #9cd2ff);
+}
+
+.error-text {
+  color: #3f76a5;
+  margin-top: 10px;
+  font-weight: 600;
+}
+.webhook-section {
+  position: relative;
+  z-index: 1;              /* ensures it stays above floating shapes */
+  margin-top: 2.5rem;
+  padding: 1.8rem;
+  width: 90%;
+  max-width: 900px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(173, 216, 230, 0.2);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  text-align: center;
+  animation: fadeIn 1s ease-in-out;
+}
+
+

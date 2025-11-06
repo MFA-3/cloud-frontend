@@ -3,10 +3,11 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 import { StorageConfig } from './storage-config.dto';
+import { environment } from '../../../../../environment/environment';
 
 @Injectable({ providedIn: 'root' })
 export class StorageApiService {
-  private apiUrl = 'http://localhost:3000/storage'; // Adjust as needed
+  private apiUrl = `${environment.apiUrl}/storage`; // Adjust as needed
 
   constructor(private http: HttpClient) {}
 

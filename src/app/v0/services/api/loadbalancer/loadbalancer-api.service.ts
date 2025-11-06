@@ -2,10 +2,11 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { LoadBalancerConfig, CreatedLoadBalancer } from './loadbalancer-config.dto';
+import { environment } from '../../../../../environment/environment';
 
 @Injectable({ providedIn: 'root' })
 export class LoadBalancerApiService {
-  private apiUrl = 'http://localhost:3000/loadbalancer-config';
+  private apiUrl = `${environment.apiUrl}/loadbalancer`;
 
   constructor(private http: HttpClient) {}
 
