@@ -1,17 +1,47 @@
 <div class="provision-container">
-  <button (click)="provisionAll()" [disabled]="busy">
-    {{ busy ? 'Provisioning...' : 'Provision Infrastructure (AWS)' }}
-  </button>
+  <h2>AWS Infrastructure Provisioning</h2>
 
-  <h3>Progress logs</h3>
-  <div class="logs" style="max-height:300px; overflow:auto; background:#f7f7f7; padding:10px;">
+  <form (ngSubmit)="provisionAll()" #provisionForm="ngForm">
+    <div class="form-field">
+      <label>AWS Access Key ID</label>
+      <input type="text" [(ngModel)]="accessKeyId" name="accessKeyId" required placeholder="AKIA..." />
+    </div>
+
+    <div class="form-field">
+      <label>AWS Secret Access Key</label>
+      <input type="password" [(ngModel)]="secretAccessKey" name="secretAccessKey" required placeholder="Your secret key..." />
+    </div>
+
+    <div class="form-field">
+      <label>AWS Region</label>
+      <select [(ngModel)]="region" name="region" required>
+        <option value="us-east-1">US East (N. Virginia)</option>
+        <option value="us-east-2">US East (Ohio)</option>
+        <option value="us-west-1">US West (N. California)</option>
+        <option value="us-west-2">US West (Oregon)</option>
+        <option value="ap-south-1">Asia Pacific (Mumbai)</option>
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label>Project Name</label>
+      <input type="text" [(ngModel)]="projectName" name="projectName" placeholder="e.g., geethsoft" />
+    </div>
+
+    <button type="submit" [disabled]="busy">
+      {{ busy ? 'Provisioning...' : 'Provision Infrastructure' }}
+    </button>
+  </form>
+
+  <h3>Progress Logs</h3>
+  <div class="logs">
     <div *ngFor="let l of logs">{{ l }}</div>
   </div>
 
   <h3 *ngIf="resultJson">Result JSON</h3>
   <pre *ngIf="resultJson">{{ resultJson | json }}</pre>
 
-  <div *ngIf="error" style="color:red">
-    Error: {{ error }}
+  <div *ngIf="error" class="error">
+    ❌ Error: {{ error }}
   </div>
 </div>

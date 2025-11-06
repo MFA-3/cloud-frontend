@@ -1,4 +1,3 @@
-// src/app/provision/provision.component.ts
 import { Component, OnDestroy } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
@@ -18,29 +17,26 @@ export class ProvisionComponent implements OnDestroy {
   resultJson: any = null;
   error: string | null = null;
 
+  // Form fields
+  accessKeyId = '';
+  secretAccessKey = '';
+  region = 'us-east-1';
+  projectName = '';
+
   constructor(private http: HttpClient) {}
 
   startEventStream() {
     if (this.es) this.es.close();
-    this.es = new EventSource('/api/aws/provision-events');
+    this.es = new EventSource('http://localhost:3000/aws/provision-events');
     this.es.onmessage = ev => {
       try {
-        const d = JSON.parse(ev.data);
-        if (d.event === 'log') {
-          this.logs.push(String(d.payload));
-        } else if (d.event === 'error') {
-          this.logs.push('ERROR: ' + JSON.stringify(d.payload));
-        } else if (d.event === 'done') {
-          this.logs.push('DONE');
-        } else {
-          this.logs.push(JSON.stringify(d));
-        }
+        const msg = typeof ev.data === 'string' ? ev.data : JSON.stringify(ev.data);
+        this.logs.push(msg);
       } catch {
         this.logs.push(ev.data);
       }
     };
     this.es.onerror = (err) => {
-      // leave stream open; optionally reconnect logic here
       console.error('SSE error', err);
     };
   }
@@ -51,14 +47,24 @@ export class ProvisionComponent implements OnDestroy {
     this.error = null;
     this.busy = true;
     this.startEventStream();
+
+    const payload = {
+      accessKeyId: this.accessKeyId,
+      secretAccessKey: this.secretAccessKey,
+      region: this.region,
+      projectName: this.projectName || `project-${Date.now()}`
+    };
+
     try {
-      const res: any = await this.http.post('http://localhost:3000/aws/provision-all', {}).toPromise();
+      const res: any = await this.http
+        .post('http://localhost:3000/aws/provision-all', payload)
+        .toPromise();
       this.resultJson = res.resources || res;
-      this.logs.push('Provisioning API returned');
+      this.logs.push('✅ Provisioning API returned successfully');
     } catch (err: any) {
       console.error(err);
       this.error = err?.message || JSON.stringify(err);
-      this.logs.push('Provisioning failed: ' + this.error);
+      this.logs.push('❌ Provisioning failed: ' + this.error);
     } finally {
       this.busy = false;
     }
