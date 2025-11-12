@@ -22,26 +22,7 @@
     </div>
   </div>
 
-  <!-- Provision section -->
-  <div class="provision-container glass-card">
-    <button class="glow-btn" (click)="provisionAll()" [disabled]="busy">
-      {{ busy ? '🚀 Provisioning...' : '⚙️ Provision Infrastructure (AWS)' }}
-    </button>
-
-    <h3>📜 Progress Logs</h3>
-    <div class="logs">
-      <div *ngFor="let l of logs">{{ l }}</div>
-    </div>
-
-    <h3 *ngIf="resultJson">🧾 Result JSON</h3>
-    <pre *ngIf="resultJson">{{ resultJson | json }}</pre>
-
-    <div *ngIf="error" class="error-text">
-      ❌ Error: {{ error }}
-    </div>
-  </div>
-
-  <!-- ✅ Separate Webhooks block -->
+  <!-- ✅ Webhooks Management section -->
   <div class="webhook-section glass-card">
     <h3>🔗 Webhooks Management</h3>
     <p>Configure and manage your automation webhooks.</p>
