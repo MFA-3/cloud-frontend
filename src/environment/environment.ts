@@ -1,3 +1,3 @@
 export const environment={
-    apiUrl:"https://api.devops.geeth.io",
+    apiUrl:"http://localhost:3000",
 }
