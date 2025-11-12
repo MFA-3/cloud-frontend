@@ -9,6 +9,7 @@ import { EcrConfigComponent } from './v0/components/artifact/artifact-config.com
 import { hostedzoneConfigComponent } from './v0/components/domain/hostedzone-config.component';
 import { WebhooksConfig } from './webhooks-config/webhooks-config';
 import { homeComponent } from './home/home.component';
+import { ProvisionComponent } from './provision/provision.component';
 
 
 
@@ -27,5 +28,6 @@ export const routes: Routes = [
   { path: 'hostedzone-config', component: hostedzoneConfigComponent },
   { path: 'webhooks-config', component: WebhooksConfig }, 
   { path: '', component: homeComponent },
+  { path: 'provision', component: ProvisionComponent },
   
 ];
