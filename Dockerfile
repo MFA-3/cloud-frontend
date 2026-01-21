@@ -1,14 +1,13 @@
-# Development Stage
-FROM node:22-alpine
- 
-# Set base working directory
+# Build stage
+FROM node:20-alpine AS build
 WORKDIR /app
- 
+COPY package*.json ./
+RUN npm install
 COPY . .
-# Install frontend dependencies and rebuild bcrypt
-RUN npm install --force
- 
-# Expose necessary ports
-EXPOSE 4300
-# Start frontend services sequentially
-CMD ["sh", "-c", "npx ng serve --host 0.0.0.0 --port 4300"]
+RUN npm run build
+
+# Runtime stage
+FROM nginx:alpine
+COPY --from=build /app/dist /usr/share/nginx/html
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
